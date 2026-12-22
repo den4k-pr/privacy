@@ -1,0 +1,26 @@
+# Зовнішній монітор сервера застосунку «Англійська по простому» (23.12.2026).
+# Раз на 10 хвилин перевіряє /health (база + Redis). Якщо сервер не відповідає — запуск червоний,
+# і GitHub надсилає лист власнику репозиторію (Settings → Notifications → Actions: «Only notify for failed workflows»).
+# Нічого не змінює на сервері: лише GET-запит.
+name: uptime
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: App server /health
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://app-server-production-1ad4.up.railway.app/health || true)
+            echo "спроба $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Сервер застосунку не відповідає на /health (3 спроби)"
+          exit 1

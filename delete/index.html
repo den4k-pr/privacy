@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Видалення акаунта — Англійська по простому</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #EE9431;
+    --primary-hover: #d97f26;
+    --bg-body: #f4f4f5;
+    --bg-surface: #ffffff;
+    --text-main: #18181b;
+    --text-muted: #71717a;
+    --border: #e4e4e7;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-body: #09090b;
+      --bg-surface: #18181b;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: #27272a;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    background: var(--bg-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 40px;
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+  }
+
+  .main-content {
+    flex: 1;
+    min-width: 0; /* Prevents overflow issues */
+    background: var(--bg-surface);
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+  }
+
+  /* Typography */
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 48px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    scroll-margin-top: 80px;
+  }
+
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(238, 148, 49, 0.15);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    opacity: 0.9;
+  }
+
+  ul {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    opacity: 0.9;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+  }
+
+  /* Header / Meta */
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-body);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+  }
+
+  /* Sidebar TOC */
+  .toc-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toc-list li {
+    margin-bottom: 12px;
+  }
+
+  .toc-list a {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    display: block;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .toc-list a:hover {
+    color: var(--primary);
+    transform: translateX(4px);
+  }
+
+  /* Tables */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 24px 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: rgba(113, 113, 122, 0.05);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  td {
+    font-size: 1rem;
+    vertical-align: top;
+    opacity: 0.9;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Callouts */
+  .callout {
+    background: rgba(238, 148, 49, 0.08);
+    border-left: 4px solid var(--primary);
+    padding: 20px 24px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin: 24px 0;
+    font-size: 1rem;
+  }
+
+  .callout strong {
+    color: var(--primary);
+  }
+
+  .callout ul {
+    margin-bottom: 0;
+    margin-top: 10px;
+  }
+
+  .callout li {
+    margin-bottom: 6px;
+  }
+
+  /* Contact Box */
+  .contact-box {
+    background: rgba(113, 113, 122, 0.05);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: inline-block;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .layout {
+      flex-direction: column;
+    }
+    .sidebar {
+      position: relative;
+      top: 0;
+      width: 100%;
+      border-radius: var(--radius-md);
+    }
+    .main-content {
+      padding: 32px 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .layout {
+      padding: 16px;
+      gap: 20px;
+    }
+    h1 {
+      font-size: 1.75rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+    }
+    .main-content {
+      padding: 24px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main class="main-content" style="max-width:800px;margin:0 auto;">
+    <header>
+      <h1>Видалення акаунта</h1>
+      <div class="meta-tag">
+        <span>📱 Застосунок «Англійська по простому»</span>
+        <span>•</span>
+        <span>Android: com.simpleenglish.app · iOS: App Store</span>
+      </div>
+    </header>
+
+    <h2><span class="num">1</span>У застосунку</h2>
+    <div class="callout">
+      <ul>
+        <li>Відкрийте вкладку <strong>Опції</strong>.</li>
+        <li>У розділі <strong>Акаунт</strong> натисніть <strong>Видалити акаунт</strong> і двічі підтвердьте.</li>
+      </ul>
+    </div>
+    <p>Акаунт видаляється одразу. Важливо: видалення акаунта не скасовує підписку — скасуйте її в Google Play (Платежі й підписки) або в налаштуваннях Apple ID (Підписки), інакше оплата продовжить списуватися.</p>
+
+    <h2><span class="num">2</span>Без застосунку</h2>
+    <p>Напишіть на <a href="mailto:yakovden4k@gmail.com?subject=%D0%92%D0%B8%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F%20%D0%B0%D0%BA%D0%B0%D1%83%D0%BD%D1%82%D0%B0">yakovden4k@gmail.com</a> з адреси, на яку зареєстровано акаунт, з темою «Видалення акаунта». Ми видалимо акаунт протягом 30 днів і повідомимо вас.</p>
+
+    <h2><span class="num">3</span>Що видаляється і що лишається</h2>
+    <p>Одразу і безповоротно видаляються: обліковий запис і email, навчальні дані (словник, прогрес, книжки, курси), налаштування, push-токени, статистика використання, результати перевірок вимови, історія звернень у застосунку і записи про покупки, привʼязані до вас.</p>
+    <p>Що лишається, і як довго — у <a href="/#delete-account">розділі 11 Політики конфіденційності</a>.</p>
+
+    <h2><span class="num">4</span>Delete your account (English)</h2>
+    <p>In the app: open the <strong>Опції</strong> (Options) tab → <strong>Акаунт</strong> (Account) → <strong>Видалити акаунт</strong> (Delete account) and confirm twice. Your account and personal data are deleted immediately. Without the app: email <a href="mailto:yakovden4k@gmail.com">yakovden4k@gmail.com</a> from your account address; we delete it within 30 days. Deleting the account does not cancel a store subscription — cancel it in Google Play or Apple ID settings. What is retained: see section 11 of the <a href="/">Privacy Policy</a>.</p>
+
+    <footer>Застосунок «Англійська по простому». <a href="/">Політика конфіденційності</a></footer>
+  </main>
+</div>
+</body>
+</html>
