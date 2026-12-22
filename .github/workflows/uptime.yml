@@ -24,3 +24,18 @@ jobs:
           done
           echo "::error::Сервер застосунку не відповідає на /health (3 спроби)"
           exit 1
+      - name: Pronunciation server /health
+        env:
+          PRON_HEALTH_URL: ${{ secrets.PRON_HEALTH_URL }}
+        run: |
+          # Адреса сервера вимови — у секреті репозиторію, щоб не світити її публічно.
+          # -k: сервер вимови має самопідписаний сертифікат.
+          [ -z "$PRON_HEALTH_URL" ] && { echo "PRON_HEALTH_URL не задано — пропускаю"; exit 0; }
+          for i in 1 2 3; do
+            code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 20 "$PRON_HEALTH_URL" || true)
+            echo "спроба $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Сервер вимови не відповідає на /health (3 спроби)"
+          exit 1
