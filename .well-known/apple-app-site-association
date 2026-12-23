@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["7HJGUFWYW7.com.simpleenglish.app"],
+        "appID": "7HJGUFWYW7.com.simpleenglish.app",
+        "components": [{ "/": "/book/*" }],
+        "paths": ["/book/*"]
+      }
+    ]
+  }
+}

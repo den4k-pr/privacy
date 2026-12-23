@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Книга в застосунку ENG Prosto</title>
+<meta property="og:title" content="Книга в застосунку ENG Prosto">
+<meta property="og:description" content="Читайте англійською з перекладом кожного слова.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --primary: #EE9431; --primary-hover: #d97f26; --bg: #f4f4f5; --card: #fff; --text: #18181b; --muted: #71717a; --border: #e4e4e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #09090b; --card: #18181b; --text: #f4f4f5; --muted: #a1a1aa; --border: #27272a; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px 24px; text-align: center; }
+  .icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 18px; background: var(--primary); display: flex; align-items: center; justify-content: center; }
+  h1 { font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+  p { font-size: 15px; line-height: 1.5; color: var(--muted); margin-bottom: 24px; }
+  .btn { display: block; width: 100%; padding: 15px 18px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; margin-bottom: 12px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { border: 1px solid var(--border); color: var(--text); }
+  .hint { font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="icon" aria-hidden="true">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+  </div>
+  <h1 id="title">Вам надіслали книгу</h1>
+  <p>Вона відкривається в застосунку ENG Prosto: читання англійською з перекладом кожного слова.</p>
+  <a id="open" class="btn btn-primary" href="#">Відкрити в застосунку</a>
+  <a id="store" class="btn btn-secondary" href="https://apps.apple.com/app/id6814348255">Встановити застосунок</a>
+  <p class="hint">Після встановлення відкрийте посилання ще раз.</p>
+</main>
+<script>
+  (function () {
+    var IOS = 'https://apps.apple.com/app/id6814348255';
+    var PLAY = 'https://play.google.com/store/apps/details?id=com.simpleenglish.app';
+    var m = location.pathname.match(/^\/book\/(\d+)/);
+    var params = new URLSearchParams(location.search);
+    var level = (params.get('l') || '').replace(/[^A-Za-z0-9-]/g, '');
+    var chapter = (params.get('c') || '').replace(/\D/g, '');
+    var ua = navigator.userAgent || '';
+    var android = /Android/i.test(ua);
+    var store = document.getElementById('store');
+    var open = document.getElementById('open');
+    store.href = android ? PLAY : IOS;
+    if (!m) { open.style.display = 'none'; return; }
+    if (chapter) document.getElementById('title').textContent = 'Вам надіслали розділ книги';
+    var q = '?l=' + encodeURIComponent(level) + (chapter ? '&c=' + chapter : '');
+    var path = 'book/' + m[1] + q;
+    // Android: intent відкриває застосунок, а без нього — Google Play. iOS: схема застосунку.
+    open.href = android
+      ? 'intent://' + path + '#Intent;scheme=engprosto;package=com.simpleenglish.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
+      : 'engprosto://' + path;
+  })();
+</script>
+</body>
+</html>
